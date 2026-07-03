@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#344b3f" />
+  <title>Relax con Mairana</title>
+  <style>
+    :root {
+      --cream: #fff7ec;
+      --sand: #ead8bd;
+      --green: #344b3f;
+      --sage: #8fa58d;
+      --brown: #7a5637;
+      --rose: #c98275;
+      --dark: #1f2924;
+      --white: #ffffff;
+      --muted: #5d665f;
+      --shadow: 0 18px 45px rgba(31, 41, 36, .10);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    .hero {
+      min-height: 100svh;
+      padding: calc(28px + var(--safe-top)) 18px calc(30px + var(--safe-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(31,41,36,.42), rgba(31,41,36,.70)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .hero-box {
+      width: min(100%, 720px);
+      padding: clamp(26px, 7vw, 38px) clamp(18px, 6vw, 32px);
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.26);
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      opacity: .94;
+      font-weight: 750;
+    }
+
+    h1 {
+      font-size: clamp(40px, 13vw, 76px);
+      line-height: .96;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 4.4vw, 19px);
+      margin: 0 auto 28px;
+      max-width: 560px;
+    }
+
+    .btn,
+    .spotify-btn,
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: .25s;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .btn:hover,
+    .spotify-btn:hover,
+    .link-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(.96);
+    }
+
+    section {
+      padding: 66px 18px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 8vw, 48px);
+      line-height: 1.08;
+      color: var(--green);
+      margin-bottom: 14px;
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(52,75,63,.08);
+      cursor: pointer;
+      transition: .25s;
+      min-height: 230px;
+    }
+
+    .card:active {
+      transform: scale(.985);
+    }
+
+    .day {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: clamp(22px, 6vw, 25px);
+      line-height: 1.15;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .card p,
+    .step p,
+    .choice-box p,
+    .surprise p,
+    .music-box p {
+      color: var(--muted);
+    }
+
+    .choice-box p,
+    .choice-box .result {
+      color: rgba(255,255,255,.92);
+    }
+
+    .hidden-text {
+      max-height: 0;
+      overflow: hidden;
+      transition: .35s ease;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card.active .hidden-text {
+      max-height: 520px;
+      margin-top: 18px;
+    }
+
+    .mini-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mini-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(143,165,141,.16);
+      text-decoration: none;
+      font-weight: 760;
+      font-size: 13px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .step {
+      background: #fff;
+      padding: 22px;
+      border-radius: 24px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      align-items: start;
+      box-shadow: 0 12px 30px rgba(31,41,36,.08);
+    }
+
+    .time {
+      font-weight: 950;
+      color: var(--rose);
+      line-height: 1.25;
+    }
+
+    .step h4 {
+      color: var(--green);
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .choice-box {
+      background: var(--green);
+      color: var(--white);
+      border-radius: 32px;
+      padding: clamp(28px, 7vw, 38px) 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(52,75,63,.18);
+    }
+
+    .choice-box h2 {
+      font-size: clamp(28px, 8vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .choice-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .choice-buttons button {
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .result {
+      background: rgba(255,255,255,.12);
+      padding: 18px;
+      border-radius: 22px;
+      min-height: 90px;
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .surprise,
+    .music-box {
+      text-align: center;
+      border-radius: 34px;
+      padding: clamp(34px, 8vw, 48px) 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .surprise {
+      background: var(--sand);
+    }
+
+    .music-box {
+      background: #fff;
+    }
+
+    .surprise h2,
+    .music-box h2 {
+      color: var(--green);
+      font-size: clamp(30px, 8vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .surprise p,
+    .music-box p {
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 22px;
+      font-size: 19px;
+      color: var(--brown);
+      font-weight: 900;
+    }
+
+    .spotify-btn {
+      background: var(--green);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 38px 18px calc(38px + var(--safe-bottom));
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--green);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 54px 16px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero {
+        background-position: 56% center;
+      }
+
+      .hero-box {
+        border-radius: 26px;
+      }
+
+      .btn,
+      .spotify-btn,
+      .link-btn {
+        width: 100%;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 24px;
+        min-height: auto;
+      }
+
+      .choice-buttons button {
+        width: 100%;
+      }
+
+      .mini-links a {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-box">
+      <div class="eyebrow">6 · 7 · 8 luglio 2026</div>
+      <h1>Relax con Mairana</h1>
+      <p>
+        Tre giorni di montagna, spa, e-bike, panini top e una sorpresa nascosta fino all’arrivo.
+        Si stacca da tutto, tranne che da noi.
+      </p>
+      <a href="#itinerario" class="btn">Scopri il nostro viaggio</a>
+    </div>
+  </header>
+
+  <section id="itinerario">
+    <h2 class="section-title">Il programma</h2>
+    <p class="section-subtitle">
+      Ho pensato a tre giorni lenti, belli e senza corse. Un mix di natura, relax e piccole cose da ricordare.
+    </p>
+
+    <div class="cards">
+      <article class="card" onclick="toggleCard(this)">
+        <div class="day">Lunedì 6 luglio</div>
+        <h3>Boschi, malga e relax segreto</h3>
+        <p>Si parte da Brescia e si sale verso il Monte Bondone.</p>
+        <div class="hidden-text">
+          Passeggiata tra Vaneze e Candriai, pranzo autentico alla Malga Brigolina e poi check-in nella struttura segreta a 4 stelle. Pomeriggio in piscina, spa e cena inclusa.
+        </div>
+      </article>
+
+      <article class="card" onclick="toggleCard(this)">
+        <div class="day">Martedì 7 luglio</div>
+        <h3>E-bike tra le Viote</h3>
+        <p>Una giornata panoramica, ma senza fare fatica.</p>
+        <div class="hidden-text">
+          Ritiro e-bike a Vason, giro rilassato nella Piana delle Viote tra pascoli, fienili e aria fresca. Poi rientro in hotel per un pomeriggio di piscina, idromassaggio e riposo totale.
+          <div class="mini-links">
+            <a href="https://www.degasperirent.it/en/home/" target="_blank" rel="noopener noreferrer">Noleggio Degasperi</a>
+            <a href="https://www.maestriscicristallo.it/en/summer/e-bike-rental/" target="_blank" rel="noopener noreferrer">Scuola Cristallo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" onclick="toggleCard(this)">
+        <div class="day">Mercoledì 8 luglio</div>
+        <h3>Canyon, Trento e ultima scelta</h3>
+        <p>La giornata finale prima del rientro.</p>
+        <div class="hidden-text">
+          Check-out, visita guidata all’Orrido di Ponte Alto, pranzo in centro a Trento con panini gourmet e poi scelta finale: Lago di Lagolo o MUSE.
+          <div class="mini-links">
+            <a href="https://ecoargentario.it/orrido-di-ponte-alto/" target="_blank" rel="noopener noreferrer">Prenota Orrido</a>
+            <a href="https://www.muse.it/" target="_blank" rel="noopener noreferrer">MUSE Trento</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Timeline romantica</h2>
+    <p class="section-subtitle">Così sai più o meno cosa ci aspetta, ma non proprio tutto.</p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="time">09:30</div>
+        <div>
+          <h4>Partenza da Brescia</h4>
+          <p>Playlist, strada e direzione Monte Bondone.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="time">12:45</div>
+        <div>
+          <h4>Pranzo in Malga</h4>
+          <p>Taglieri, piatti trentini e prati verdi intorno.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="time">Pomeriggio</div>
+        <div>
+          <h4>La struttura segreta</h4>
+          <p>Piscina, spa, relax e forse una partita a tennis.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="time">Martedì</div>
+        <div>
+          <h4>E-bike alle Viote</h4>
+          <p>Giro panoramico facile, natura e libertà.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="time">Mercoledì</div>
+        <div>
+          <h4>Orrido di Ponte Alto</h4>
+          <p>Un canyon spettacolare prima del pranzo a Trento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="choice-box">
+      <h2>Mercoledì pomeriggio scegli tu</h2>
+      <p>Ultima tappa prima di tornare a Brescia. Natura o cultura?</p>
+
+      <div class="choice-buttons">
+        <button onclick="chooseOption('lagolo')">Lago di Lagolo</button>
+        <button onclick="chooseOption('muse')">MUSE di Trento</button>
+      </div>
+
+      <div id="choiceResult" class="result">
+        Tocca una delle due opzioni e vediamo quale finale ci meritiamo.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="surprise">
+      <h2>Una cosa resta segreta</h2>
+      <p>
+        Ti posso dire solo che c’entrano una struttura a 4 stelle, la montagna, la spa e noi due.
+      </p>
+      <button class="btn" onclick="revealSurprise()">Prova a scoprire la sorpresa</button>
+      <div id="surpriseText" class="reveal">
+        Non così in fretta. La scopri quando arriviamo. ❤️
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="music-box">
+      <h2>La nostra colonna sonora</h2>
+      <p>
+        Quando vuoi entrare nel mood del viaggio, premi play e lascia partire <strong>Due ali</strong> di Frah Quintale.
+      </p>
+      <a class="spotify-btn" href="https://open.spotify.com/track/4GF6LAJOxoKJO2zwXIb2gY" target="_blank" rel="noopener noreferrer">🎵 Ascolta Due Ali</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://ecoargentario.it/orrido-di-ponte-alto/" target="_blank" rel="noopener noreferrer">Orrido</a>
+      <span>·</span>
+      <a href="https://www.degasperirent.it/en/home/" target="_blank" rel="noopener noreferrer">E-bike</a>
+      <span>·</span>
+      <a href="https://www.muse.it/" target="_blank" rel="noopener noreferrer">MUSE</a>
+      <span>·</span>
+      <a href="https://open.spotify.com/track/4GF6LAJOxoKJO2zwXIb2gY" target="_blank" rel="noopener noreferrer">Due Ali</a>
+    </div>
+    Relax con Mairana · fatto con amore, zero stress e tanta voglia di staccare insieme.
+  </footer>
+
+  <script>
+    function toggleCard(card) {
+      card.classList.toggle("active");
+    }
+
+    function chooseOption(option) {
+      const result = document.getElementById("choiceResult");
+
+      if (option === "lagolo") {
+        result.innerHTML = "<strong>Lago di Lagolo scelto.</strong><br>Prato, acqua, silenzio e ultimo momento lento prima del rientro.";
+      }
+
+      if (option === "muse") {
+        result.innerHTML = "<strong>MUSE scelto.</strong><br>Trento, cultura, aria fresca e un finale più curioso prima di tornare.";
+      }
+    }
+
+    function revealSurprise() {
+      document.getElementById("surpriseText").style.display = "block";
+    }
+  </script>
+</body>
+</html>
